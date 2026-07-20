@@ -68,7 +68,7 @@ public class NotificationService implements Serializable {
         // Historial
         getHistoryList(userId).insertarInicio(notif);
 
-        System.out.println("🔔 Notificación enviada.");
+        System.out.println(" Notificación enviada exitosa.");
 
     }
 
