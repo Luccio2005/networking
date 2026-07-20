@@ -1,6 +1,8 @@
 package structures;
 
-public class ListaEnlazada {
+import java.io.Serializable;
+
+public class ListaEnlazada implements Serializable {
     private Nodo cabeza;
     public int size;
 

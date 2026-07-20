@@ -62,4 +62,19 @@ public class ListaDobleEnlazada {
             }
         };
     }
+    public java.util.Iterator<Object> reverseIterator() {
+        return new java.util.Iterator<Object>() {
+            NodoDoble actual = cola;
+
+            public boolean hasNext() {
+                return actual != null;
+            }
+
+            public Object next() {
+                Object dato = actual.dato;
+                actual = actual.anterior;
+                return dato;
+            }
+        };
+    }
 }
