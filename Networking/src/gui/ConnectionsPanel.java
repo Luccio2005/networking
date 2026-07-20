@@ -13,7 +13,7 @@ public class ConnectionsPanel extends JPanel {
     private UserService userService;
     private ConnectionService connectionService;
     private NotificationService notificationService;
-    private JTextArea contactsArea, pendingArea, searchResultsArea;
+    private JTextArea contactsArea, pendingArea, searchResultsArea, historyArea;
     private JTextField searchField;
     private ColaArray historialBusquedas = new ColaArray(20);
 
@@ -101,12 +101,24 @@ public class ConnectionsPanel extends JPanel {
         left.add(pendingSc);
         split.setLeftComponent(left);
 
+        JPanel right = new JPanel(new GridLayout(2,1,5,5));
+
         searchResultsArea = new JTextArea();
         searchResultsArea.setEditable(false);
         searchResultsArea.setFont(new Font("Monospaced", Font.PLAIN, 12));
         JScrollPane searchSc = new JScrollPane(searchResultsArea);
-        searchSc.setBorder(BorderFactory.createTitledBorder("🔍 Resultados"));
-        split.setRightComponent(searchSc);
+        searchSc.setBorder(BorderFactory.createTitledBorder("🔍 Resultado Actual"));
+
+        historyArea = new JTextArea();
+        historyArea.setEditable(false);
+        historyArea.setFont(new Font("Monospaced", Font.PLAIN, 12));
+        JScrollPane historySc = new JScrollPane(historyArea);
+        historySc.setBorder(BorderFactory.createTitledBorder("🕘 Historial de búsquedas"));
+
+        right.add(searchSc);
+        right.add(historySc);
+
+        split.setRightComponent(right);
 
         add(split, BorderLayout.CENTER);
     }
@@ -145,6 +157,7 @@ public class ConnectionsPanel extends JPanel {
     private void searchUsers() {
         String query = searchField.getText();
         historialBusquedas.enqueue(query);
+        actualizarHistorial();
         if (query.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Ingresa un nombre", "Info", JOptionPane.INFORMATION_MESSAGE);
             return;
@@ -161,5 +174,8 @@ public class ConnectionsPanel extends JPanel {
             }
         }
         searchResultsArea.setText(sb.toString());
+    }
+    private void actualizarHistorial() {
+        historyArea.setText(historialBusquedas.toString());
     }
 }
