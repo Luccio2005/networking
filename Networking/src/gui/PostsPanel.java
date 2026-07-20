@@ -1,11 +1,11 @@
 package gui;
 
+import java.awt.*;
+import javax.swing.*;
 import model.*;
 import service.*;
 import structures.ListaDobleEnlazada;
 import structures.ListaEnlazada;
-import javax.swing.*;
-import java.awt.*;
 import structures.PilaListaEnlazada;
 
 public class PostsPanel extends JPanel {
@@ -71,7 +71,7 @@ public class PostsPanel extends JPanel {
         likeP.add(new JLabel("ID Post:"));
         JTextField likeField = new JTextField(8);
         likeP.add(likeField);
-        JButton likeBtn = new JButton("❤️ Like");
+        JButton likeBtn = new JButton("Like");
         likeBtn.addActionListener(e -> {
             try {
                 int id = Integer.parseInt(likeField.getText());
@@ -90,14 +90,14 @@ public class PostsPanel extends JPanel {
     private void createPost() {
         String text = postField.getText();
         if (text.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Escribe algo", "Info", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Escribe algo :)", "Info", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
         Post p = postService.createPost(currentUser.getId(), text);
         if (p != null) {
             postField.setText("");
             refreshTimeline();
-            JOptionPane.showMessageDialog(this, "✅ Publicación creada (ID: " + p.getId() + ")", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Publicación creada (ID: " + p.getId() + ")", "Éxito", JOptionPane.INFORMATION_MESSAGE);
         }
     }
 
@@ -114,7 +114,7 @@ public class PostsPanel extends JPanel {
                 sb.append("📌 ID: ").append(p.getId())
                         .append(" | Autor: ").append(author != null ? author.getName() : "?")
                         .append("\n  ").append(p.getText())
-                        .append("\n  ❤️ ").append(p.getLikes()).append(" likes | ")
+                        .append("\n  ").append(p.getLikes()).append(" likes | ")
                         .append(p.getTimestamp()).append("\n\n");
             }
         }
@@ -138,7 +138,7 @@ public class PostsPanel extends JPanel {
                 sb.append("📌 ID: ").append(p.getId())
                         .append(" | Autor: ").append(author != null ? author.getName() : "?")
                         .append("\n  ").append(p.getText())
-                        .append("\n  ❤️ ").append(p.getLikes()).append(" likes\n\n");
+                        .append("\n   ").append(p.getLikes()).append(" likes\n\n");
             }
         }
         searchResultsArea.setText(sb.toString());
@@ -150,7 +150,7 @@ public class PostsPanel extends JPanel {
         if (p != null) {
             notificationService.notifyUser(p.getAuthorId(),
                     currentUser.getName() + " le dio like a tu publicación", "LIKE");
-            JOptionPane.showMessageDialog(this, "❤️ Like agregado", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, " Like agregado", "Éxito", JOptionPane.INFORMATION_MESSAGE);
             refreshTimeline();
         }
     }
