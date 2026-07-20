@@ -46,6 +46,16 @@ public class Arreglo {
         if (pos >= 0 && pos < datos.length) datos[pos] = valor;
     }
 
-    
+    public Object eliminarUltimo(){
+        if(size==0)
+            throw new RuntimeException("Arreglo vacío");
+
+        Object valor = datos[size-1];
+        datos[size-1]=null;
+        size--;
+        return valor;
+    }
+    public int getSize() { return size; }
+    public boolean isEmpty() { return size == 0; }
 
 }
